@@ -407,8 +407,7 @@ dialog.panel[open]{display:grid;grid-template-columns:1.1fr 1fr}
 .tq figcaption{margin-top:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}.tq figcaption b{color:var(--ink);font-weight:500}
 .dots{display:flex;gap:4px;justify-content:center;margin-top:28px}.dots button{width:52px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:34px;height:2px;background:var(--line);background-image:linear-gradient(var(--amber),var(--amber));background-size:0 100%;background-repeat:no-repeat}
-.dots button[aria-current=true]::before{animation:fill 8s linear forwards}.dots.paused button::before{animation:none!important;background-size:0 100%}.dots.paused button[aria-current=true]::before{background-size:100% 100%}
-.tctl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:28px}.tctl .dots{margin-top:0}.tpause{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}.tpause svg{width:12px;height:12px;fill:currentColor}.tpause .ib{display:none}.tpause[aria-pressed=true] .ip{display:none}.tpause[aria-pressed=true] .ib{display:block}
+.dots button[aria-current=true]::before{animation:fill 8s linear forwards}
 @keyframes fill{to{background-size:100% 100%}}
 .partners{margin-top:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:28px clamp(28px,5vw,64px)}
 .partners img{width:auto;opacity:.5;transition:opacity .5s ease,transform .5s var(--ease)}.partners a{display:block}.partners a:hover img,.partners a:focus-visible img{opacity:.95;transform:translateY(-2px)}
@@ -425,7 +424,7 @@ dialog.panel[open]{display:grid;grid-template-columns:1.1fr 1fr}
       <figure><blockquote>“We had an amazing time on the water with Brian, a truly memorable experience from start to finish. Brian’s deep love of the ocean and his knowledge of the surrounding areas made for an incredible day that our family will cherish forever.”</blockquote><figcaption><b>Seth G.</b> · Family day on the water</figcaption></figure>
       <figure><blockquote>“My writers collective hired TRUE WILD Coastal for a retreat down Howe Sound. Our skipper Brian transported us to another world on the Salish Sea. We felt safe and cared for the whole day.”</blockquote><figcaption><b>Alex S.</b> · Writers’ retreat</figcaption></figure>
     </div>
-    <div class="tctl"><div class="dots" id="dots" role="group" aria-label="Choose testimonial"></div><button class="tpause" id="tpause" type="button" aria-label="Pause testimonials" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ip" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="ib" d="M5 3l8 5-8 5z"/></svg></button></div>
+    <div class="dots" id="dots" role="group" aria-label="Choose testimonial"></div>
     <p class="kick rv" id="pl" style="margin:72px 0 26px">Our partners</p>
     <div class="partners rv" aria-labelledby="pl"><a href="https://www.protectourwinters.ca/" target="_blank" rel="noopener" aria-label="Protect Our Winters Canada (opens in a new tab)"><img src="img/p-pow.webp" alt="Protect Our Winters Canada" style="height:44px"></a><a href="https://www.immensodiving.com/" target="_blank" rel="noopener" aria-label="Immenso (opens in a new tab)"><img src="img/p-immenso.webp" alt="Immenso" style="height:38px"></a><a href="https://mymedic.com/" target="_blank" rel="noopener" aria-label="MyMedic (opens in a new tab)"><img src="img/p-mymedic.webp" alt="MyMedic" style="height:22px"></a><a href="https://rux.life/" target="_blank" rel="noopener" aria-label="RUX (opens in a new tab)"><img src="img/p-rux.webp" alt="RUX" style="height:30px"></a><a href="https://www.exploresquamish.com/" target="_blank" rel="noopener" aria-label="Squamish (opens in a new tab)"><img src="img/p-squamish.webp" alt="Squamish" style="height:42px"></a></div>
   </div>
@@ -614,13 +613,10 @@ $('#dots').innerHTML=tf.map((_,i)=>`<button aria-label="Testimonial ${i+1}" aria
 const dots=$$('#dots button');
 const setT=i=>{ti=i;tf.forEach((f,k)=>f.classList.toggle('on',k===i));dots.forEach((d,k)=>{d.setAttribute('aria-current','false');void d.offsetWidth;d.setAttribute('aria-current',k===i)})};
 let tAuto=!reduce;const tStart=()=>{clearInterval(tt);if(tAuto)tt=setInterval(()=>setT((ti+1)%tf.length),8000)};
-const tPB=$('#tpause'),tSetAuto=a=>{tAuto=a;tPB.setAttribute('aria-pressed',String(!a));tPB.setAttribute('aria-label',a?'Pause testimonials':'Play testimonials');$('#dots').classList.toggle('paused',!a);tStart()};
-tPB.addEventListener('click',()=>tSetAuto(!tAuto));if(reduce)tSetAuto(false);
-dots.forEach((d,i)=>d.addEventListener('click',()=>{setT(i);tSetAuto(false)}));
-{const z=$('#tq');z.addEventListener('mouseenter',()=>clearInterval(tt));z.addEventListener('mouseleave',tStart)}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{setT(i);tStart()}));
 tStart();
 {const zone=$('#tq').closest('.tst')||$('#tq'),tq=$('#tq');let sx=0,sy=0,sw=false,dx=0,lock=0;
- const restart=()=>tSetAuto(false);
+ const restart=tStart;
  const slide=d=>{const out=tf[ti],i=(ti+d+tf.length)%tf.length,inn=tf[i];tq.classList.add('sw');out.classList.remove('drag');out.style.transform='';
    inn.classList.add(d>0?'from-r':'from-l');void inn.offsetWidth;inn.classList.remove('from-r','from-l');out.classList.add(d>0?'out-l':'out-r');setT(i);restart();
    setTimeout(()=>{out.classList.add('drag');out.classList.remove('out-l','out-r');void out.offsetWidth;out.classList.remove('drag');tq.classList.remove('sw')},650)};
