@@ -63,7 +63,8 @@ p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}b,strong{font-
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px max(4vw,18px);transition:background .5s,padding .5s,transform .6s var(--ease)}
 .nav.solid{background:rgba(8,28,30,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:10px}
-.nav.hide{transform:translateY(-110%)}
+.nav.hide{transform:translateY(-110%);transition:transform .45s var(--ease)}
+.nav:not(.hide){transition:background .5s,padding .5s,transform .7s var(--ease)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 17px Inter,sans-serif;letter-spacing:.08em;white-space:nowrap;color:#fff}
 .brand svg{width:36px;height:22px;color:#fff}.brand em{font-style:normal;font-weight:300;color:var(--amber)}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
@@ -634,10 +635,10 @@ if(hover&&!reduce)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{co
 const nav=$('#nav'),hero=$('.hero'),root=document.documentElement;
 const scene=$('#philosophy'),sws=$$('#philosophy .sw'),l1=$('#philosophy .l1'),l2=$('#philosophy .l2'),rm=$('#rm'),pars=$$('[data-par]');
 if(reduce){scene.classList.add('static');scene.style.cssText='--z:0;--u:0;--b:.5;--k:1';sws.forEach(s=>s.style.cssText='opacity:1;transform:none;filter:none');[l1,l2,rm].forEach(l=>l.style.cssText='opacity:1;transform:none')}
-let raf=0,lastY=0;
+let raf=0,lastY=0,navAcc=0,navT=0;
 const onScroll=()=>{raf=0;const y=scrollY,h=innerHeight,max=document.body.scrollHeight-h;
   if(reduce)hero.style.setProperty('--h',clamp(y/h).toFixed(3));
-  nav.classList.toggle('solid',y>h*.7);nav.classList.toggle('hide',y>h*1.2&&y>lastY+2&&!panel.open);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  nav.classList.toggle('solid',y>h*.7);{const cy=Math.max(0,Math.min(y,max)),dy=cy-lastY;navAcc=(dy>0)===(navAcc>0)?navAcc+dy:dy;lastY=cy;if(cy<h*1.2||panel.open){nav.classList.remove('hide')}else if(navAcc>16){nav.classList.add('hide')}else if(navAcc<-70){nav.classList.remove('hide')}clearTimeout(navT);navT=setTimeout(()=>nav.classList.remove('hide'),1100)}
   const p=clamp((y-h*.7)/(max-h*.7));
   root.style.setProperty('--d',(Math.sin(p*Math.PI)*.85).toFixed(3));
   if(!reduce){
