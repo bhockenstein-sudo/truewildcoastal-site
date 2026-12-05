@@ -373,7 +373,7 @@ dialog.panel[open]{display:grid;grid-template-columns:1.1fr 1fr}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badges span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .6s ease calc(var(--i)*90ms + .4s),transform .6s var(--ease) calc(var(--i)*90ms + .4s)}
 .in .badges span{opacity:1;transform:none}
 .spec{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:18px 0 0;font-size:15px}.spec dt{color:var(--mute)}.spec dd{margin:0}
-.quote{font:italic 500 clamp(24px,3vw,38px)/1.35 "Playfair Display",serif;text-align:center;max-width:22em;margin:clamp(64px,8vw,110px) auto 0}
+.quote{font:italic 500 clamp(24px,3vw,38px)/1.35 "Playfair Display",serif;text-align:center;max-width:none;text-wrap:balance;margin:clamp(64px,8vw,110px) auto 0}
 .quote .qw{opacity:.12;transition:opacity .4s ease}
 @media(max-width:860px){.duo{grid-template-columns:1fr}}
 </style>
@@ -698,7 +698,10 @@ const note=$('#note');rm.addEventListener('click',()=>{note.showModal?note.showM
 $('#yr').textContent=new Date().getFullYear();
 /* keep one-line headings inside the screen once fonts load */
 {const fit=()=>['fw','sbh'].forEach(id=>{const h=document.getElementById(id);if(!h)return;h.style.fontSize='';const wr=h.closest('.wrap')||h.parentElement,cs=getComputedStyle(wr),w=wr.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let f=parseFloat(getComputedStyle(h).fontSize),n=0;const tw=()=>{const r=document.createRange();r.selectNodeContents(h);return r.getBoundingClientRect().width};while(tw()>w&&f>14&&n++<40){f-=.5;h.style.fontSize=f+'px'}});
- (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);addEventListener('load',fit)}
+ const fitQ=()=>{const q=document.getElementById('quote');if(!q)return;q.style.fontSize='';let f=parseFloat(getComputedStyle(q).fontSize),n=0;
+  const two=()=>q.getBoundingClientRect().height<=parseFloat(getComputedStyle(q).lineHeight)*2+2;while(!two()&&f>12&&n++<60){f-=.5;q.style.fontSize=f+'px'}};
+ const fitAll=()=>{fit();fitQ()};
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitAll);addEventListener('resize',fitAll);addEventListener('load',fitAll)}
 /* mobile menu */
 {const mb=$('#mb'),mm=$('#mm');const mOpen=o=>{mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu');
  if(o){mm.hidden=false;requestAnimationFrame(()=>mm.classList.add('on'));document.documentElement.style.overflow='hidden'}else{mm.classList.remove('on');document.documentElement.style.overflow='';setTimeout(()=>{if(mb.getAttribute('aria-expanded')!=='true')mm.hidden=true},400)}};
