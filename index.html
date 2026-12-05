@@ -253,10 +253,11 @@ dialog.panel[open]{display:grid;grid-template-columns:1.1fr 1fr}
 .hs.native figure{scroll-snap-align:center;height:auto;width:84vw}.hs.native figure.tall{width:37.3vw}
 .hs.native .strip,.strip{align-items:flex-start}.hs.native figure{height:56vw!important;aspect-ratio:auto!important}.hs.native figure.tall{height:56vw!important}
 @media(max-width:759px){.hs .strip{align-items:flex-start}.hs figure{width:84vw!important;height:56vw!important;aspect-ratio:auto!important}.hs figure.tall{width:37.3vw!important}}.hs.native .strip img{width:100%;transform:none}
+.hs.native.desk .strip{scroll-snap-type:none;cursor:ew-resize}.hs.native.desk figure{width:auto!important;height:min(60vh,560px)!important;aspect-ratio:3/2!important}.hs.native.desk figure.tall{aspect-ratio:2/3!important}
 </style>
 <section class="hs" id="film" aria-labelledby="fw">
   <div class="pin">
-    <div class="wrap strip-h"><div class="rv"><p class="kick">Views from the Sound</p><h2 id="fw" class="split">The coast shows those who wait.</h2><p class="ghint"><span class="g-touch">Swipe to see more</span><span class="g-click">Keep scrolling to move through the gallery</span> <i aria-hidden="true">&rarr;</i></p></div><div class="arrows"><button id="sp" aria-label="Previous photograph">&larr;</button><button id="sn" aria-label="Next photograph">&rarr;</button></div></div>
+    <div class="wrap strip-h"><div class="rv"><p class="kick">Views from the Sound</p><h2 id="fw" class="split">The coast shows those who wait.</h2><p class="ghint"><span class="g-touch">Swipe to see more</span><span class="g-click">Scroll over the photos to move through them</span> <i aria-hidden="true">&rarr;</i></p></div><div class="arrows"><button id="sp" aria-label="Previous photograph">&larr;</button><button id="sn" aria-label="Next photograph">&rarr;</button></div></div>
     <div class="strip" id="strip" tabindex="0" aria-label="Photographs from expeditions"><figure><img src="img/g-orca.webp" alt="An orca surfaces in calm water" loading="lazy"></figure><figure><img src="img/g-seals-gull.webp" alt="Harbour seals and a gull resting on low rocks" loading="lazy"></figure><figure><img src="img/g-humpback.webp" alt="A humpback whale lifts its tail" loading="lazy"></figure><figure><img src="img/g-seal-under.webp" alt="A harbour seal looks into the lens underwater" loading="lazy"></figure><figure><img src="img/g-oystercatchers.webp" alt="Two black oystercatchers on sunlit granite" loading="lazy"></figure><figure><img src="img/g-climber.webp" alt="A climber on a sea cliff with the boat waiting below" loading="lazy"></figure><figure><img src="img/g-eagle.webp" alt="A bald eagle on a bare branch" loading="lazy"></figure><figure><img src="img/g-orcas-shore.webp" alt="Two orcas surface close to a shoreline of homes" loading="lazy"></figure><figure><img src="img/g-sealions-under.webp" alt="Steller sea lions twist together underwater" loading="lazy"></figure><figure><img src="img/g-bear.webp" alt="A black bear steps through ferns and autumn leaves" loading="lazy"></figure><figure><img src="img/g-freediver.webp" alt="A freediver beside a wall of plumose anemones" loading="lazy"></figure><figure><img src="img/g-sealions.webp" alt="Steller sea lions hauled out on rock" loading="lazy"></figure><figure><img src="img/g-splash.webp" alt="Low sun through a breaking splash" loading="lazy"></figure></div>
     <div class="wrap count" id="count" aria-hidden="true"></div>
   </div>
@@ -553,12 +554,15 @@ const strip=$('#strip'),hs=$('#film');
 if(!strip.children.length)strip.innerHTML=FS.map(([f,a,t])=>`<figure${t?' class="tall"':''}><img src="img/${f}.webp" alt="${esc(a)}" loading="lazy"></figure>`).join('');
 const figs=$$('#strip figure');
 let hsDist=0,native=false;
-const layoutHS=()=>{native=reduce||innerWidth<760;hs.classList.toggle('native',native);strip.style.transform='';
+const layoutHS=()=>{native=true;hs.classList.toggle('native',native);hs.classList.toggle('desk',innerWidth>=760);strip.style.transform='';
   if(native){hs.style.height='';return}
   hsDist=Math.max(0,strip.scrollWidth-innerWidth);hs.style.height=(innerHeight+hsDist)+'px'};
 const stepW=()=>figs[0].offsetWidth+20;
 const step=d=>{if(native)strip.scrollBy({left:d*stepW(),behavior:reduce?'auto':'smooth'});else scrollBy({top:d*stepW(),behavior:'smooth'})};
 $('#sp').addEventListener('click',()=>step(-1));$('#sn').addEventListener('click',()=>step(1));
+strip.addEventListener('wheel',e=>{if(innerWidth<760)return;const dy=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:0;if(!dy)return;
+  const max=strip.scrollWidth-strip.clientWidth;if((dy<0&&strip.scrollLeft<=0)||(dy>0&&strip.scrollLeft>=max-1))return;e.preventDefault();strip.scrollLeft+=dy},{passive:false});
+strip.addEventListener('scroll',()=>{const c=$('#count');if(c)c.textContent=String(Math.min(FS.length,Math.round(strip.scrollLeft/stepW())+1)).padStart(2,'0')+' / '+String(FS.length).padStart(2,'0')},{passive:true});
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 /* map */
