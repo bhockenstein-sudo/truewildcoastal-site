@@ -103,8 +103,9 @@ p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}b,strong{font-
 .cue{width:1px;height:42px;margin:14px auto 0;background:linear-gradient(transparent,rgba(255,255,255,.7));animation:cue 2.6s ease-in-out infinite}
 .hint::before{content:"";position:absolute;inset:-40px -60px -20px;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,28,30,.55),rgba(8,28,30,0) 70%)}
 .hint p,.hint span{text-shadow:0 1px 14px rgba(0,0,0,.6)}
-@media(max-width:600px){.hint{bottom:64px}.hint span{font-size:12px}}
-@media(max-height:760px) and (max-width:600px){.hint span{display:none}.hint{bottom:34px}.cue{height:30px}}
+@media(max-width:600px){.hint{bottom:92px;bottom:calc(92px + 100lvh - 100svh)}.hint span{font-size:12px}.hero{padding-bottom:7vh;padding-bottom:calc(7vh + 100lvh - 100svh)}}
+.hero .cta .btn::after{display:none}
+@media(max-height:760px) and (max-width:600px){.hint span{display:none}.hint{bottom:56px;bottom:calc(56px + 100lvh - 100svh)}.cue{height:30px}}
 @keyframes cue{0%,100%{opacity:.15;transform:translateY(-10px)}50%{opacity:.9;transform:none}}
 @media(max-width:600px){.hero .tag{font-size:10px;letter-spacing:.13em;white-space:nowrap;margin:20px 0 12px}.hero .sub{font-size:15px;max-width:22em;margin-bottom:28px}.nav .btn{min-height:28px;padding:0 11px;font-size:9.5px;letter-spacing:.14em;gap:6px}.hero .cta .btn{min-height:38px;padding:0 16px;font-size:10.5px}}
 @media(max-width:380px){.brand span{display:none}.nav .btn{padding:0 9px;font-size:9px}.hero .tag{font-size:9px;letter-spacing:.1em}}
