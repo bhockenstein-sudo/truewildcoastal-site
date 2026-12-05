@@ -250,7 +250,9 @@ dialog.panel[open]{display:grid;grid-template-columns:1.1fr 1fr}
 #fw{white-space:nowrap;font-size:min(5.7vw,52px)}
 #sbh{white-space:nowrap;font-size:min(7.1vw,92px)}
 .strip figure.tall{aspect-ratio:2/3}.strip figure.tall img{width:120%}
-.hs.native figure{scroll-snap-align:center;height:auto;width:84vw}.hs.native figure.tall{width:37.3vw}.hs.native .strip img{width:100%;transform:none}
+.hs.native figure{scroll-snap-align:center;height:auto;width:84vw}.hs.native figure.tall{width:37.3vw}
+.hs.native .strip,.strip{align-items:flex-start}.hs.native figure{height:56vw!important;aspect-ratio:auto!important}.hs.native figure.tall{height:56vw!important}
+@media(max-width:759px){.hs .strip{align-items:flex-start}.hs figure{width:84vw!important;height:56vw!important;aspect-ratio:auto!important}.hs figure.tall{width:37.3vw!important}}.hs.native .strip img{width:100%;transform:none}
 </style>
 <section class="hs" id="film" aria-labelledby="fw">
   <div class="pin">
