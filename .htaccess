@@ -1,0 +1,5 @@
+# Send old Lovable site pages to their new homes
+RewriteEngine On
+RewriteRule ^tours/?$ /private-boat-charter-squamish/ [R=301,L]
+RewriteRule ^about/?$ /#captain [R=301,L,NE]
+RewriteRule ^contact/?$ /#inquire [R=301,L,NE]
