@@ -85,6 +85,13 @@ p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}b,strong{font-
 @media(max-width:600px){.tiles{grid-template-columns:1fr}.tiles.four{grid-template-columns:1fr 1fr}.tiles.three{grid-template-columns:1fr 1fr 1fr}.tiles.three .tile{padding:16px 4px}.tiles.three .tile b{font-size:14px}}
 .qz-direct{margin-top:22px;text-align:center}
 .qz input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:52px;text-align:left}.qz input[type=date]::-webkit-date-and-time-value{text-align:left}.qz-more{max-width:100%;overflow:hidden}
+
+.btn.gold{background:linear-gradient(135deg,#f3c06a 0%,#e8a84c 55%,#cf8c33 100%);border-color:rgba(255,226,170,.55);color:#0b2326;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 14px rgba(232,168,76,.22)}
+.btn.gold::before{opacity:1;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,250,232,.65) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:gshine 5.5s cubic-bezier(.45,.05,.35,1) infinite}
+.btn.gold:hover{color:#0b2326;text-shadow:none;border-color:rgba(255,236,200,.8);box-shadow:0 0 24px rgba(232,168,76,.5)}
+.btn.gold:hover::before{animation-duration:1.8s}
+@keyframes gshine{0%{background-position:130% 0}35%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.btn.gold::before{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -111,7 +118,7 @@ p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}b,strong{font-
 <nav class="nav" id="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="TRUE WILD Coastal, home"><svg><use href="#mark"/></svg><span>TRUE WILD <em>Coastal</em></span></a>
   <ul><li><a href="#expeditions">Expeditions</a></li><li><a href="#waters">Home waters</a></li><li><a href="#captain">Captain</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <div class="nr"><a class="btn lit bare" href="#inquire">Inquire</a><button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button><a class="ig" href="https://www.instagram.com/truewildcoastal" target="_blank" rel="noopener" aria-label="TRUE WILD Coastal on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a></div>
+  <div class="nr"><a class="btn lit bare gold" href="#inquire">Inquire</a><button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button><a class="ig" href="https://www.instagram.com/truewildcoastal" target="_blank" rel="noopener" aria-label="TRUE WILD Coastal on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a></div>
 </nav>
 <div class="mm" id="mm" hidden><a href="#expeditions">Expeditions</a><a href="#waters">Home waters</a><a href="#captain">Captain</a><a href="#faq">FAQ</a><a href="#inquire" class="mi">Inquire</a><a href="https://www.instagram.com/truewildcoastal" target="_blank" rel="noopener" class="mi">Instagram</a></div>
 
